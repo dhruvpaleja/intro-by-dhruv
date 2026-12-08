@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Intro's own type, as intro.co loads it from its Webflow CDN (served with open CORS):
+   Sofia Pro for everything. Helvetica is the fallback if the hotlink is refused. */
+@font-face { font-family: "Sofia"; src: url("https://cdn.prod.website-files.com/5eb5f7f78b63035f53364ccc/5fe15cfe26c09c65d15e29db_Mostardesign%20-%20Sofia%20Pro%20Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Sofia"; src: url("https://cdn.prod.website-files.com/5eb5f7f78b63035f53364ccc/5fe15cfec6e8404d97dc8625_Mostardesign%20-%20Sofia%20Pro%20Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Sofia"; src: url("https://cdn.prod.website-files.com/5eb5f7f78b63035f53364ccc/5fe15cfe278ff3fb233f7a29_Mostardesign%20-%20Sofia%20Pro%20Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Sofia"; src: url("https://cdn.prod.website-files.com/5eb5f7f78b63035f53364ccc/5fe15cfef8c1056d4738b53c_Mostardesign%20-%20Sofia%20Pro%20Black.otf") format("opentype"); font-weight: 900; font-display: swap; }
+
+/* tokens read off intro.co and @useintro: ink #1e1d24 text, cream #f7f5f1 and sand #eee8df pages,
+   grey #68676c, the blue #3200ff on buttons, and the pale yellow #fef8a0 their reel covers use as a highlighter */
+@theme {
+  --color-ink: #1e1d24;
+  --color-cream: #f7f5f1;
+  --color-sand: #eee8df;
+  --color-stone: #e8e4df;
+  --color-mute: #68676c;
+  --color-blue: #3200ff;
+  --color-hi: #fef8a0;
+  --font-sans: "Sofia", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { background: var(--color-cream); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; font-weight: 700; } }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-hi); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: 8px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.mark { background: var(--color-hi); border-radius: .22em; padding: 0 .18em .06em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.phone { border-radius: 40px; box-shadow: 0 0 0 9px var(--color-ink), 0 0 0 10px #3a3942, 0 50px 110px -40px rgba(30, 29, 36, .55); }
+.cta { background: var(--color-blue); color: #fff; }
+.cta:hover { background: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
